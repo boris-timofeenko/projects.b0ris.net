@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Snowl: b0ris.net</title>
+<meta name="description" content="Snowl is an SSH client for iPhone and iPad: a terminal with tabs, keys and hosts, SFTP, VNC and RDP. One purchase, no subscription, no account.">
+<link rel="icon" href="../favicon.svg?v=b2645dfd" type="image/svg+xml">
+<link rel="stylesheet" href="../v/disc/disc.css?v=6da0a4ae">
+<style>
+/* A project opened from the menu, the way a game pauses: the room of the projects menu behind, dimmed; the project's 3D
+   card from the list of all projects turning slowly. The card carries the app icon until there are screenshots. */
+html { background: #000022; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; color: #CCEEFF; font: 17px/1.5 Arial, Helvetica, sans-serif;
+  background: linear-gradient(rgba(0,0,30,0.8), rgba(0,0,30,0.8)), #000022 url(../v/proto/menu-room.jpg?v=ae94d8cd) center / cover fixed; }
+a { color: #99CCFF; } a:hover { color: #FFFF66; }
+.page { max-width: 1040px; margin: 0 auto; padding: 30px 20px 56px; }
+.head { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 10px 32px; align-items: center; margin: 0 0 26px; }
+.slab { display: block; width: 400px; max-width: 100%; aspect-ratio: 400 / 275; background: url(../v/disc/card-snowl.webp?v=2be66acd) 0 0 / 800% 100% no-repeat; animation: turn 2.4s steps(8, jump-none) infinite alternate; }
+@keyframes turn { from { background-position-x: 0%; } to { background-position-x: 100%; } }
+h1 { margin: 0 0 8px; font: 52px/1 "Arial Black", "Arial Bold", Arial, sans-serif; color: #FFF; text-shadow: 3px 3px 0 #000; overflow-wrap: anywhere; }
+.lead { margin: 0; font-size: 21px; line-height: 1.4; color: #FFFF66; font-weight: bold; }
+.go { margin: 16px 0 0; }
+.go a.src { display: inline-block; margin: 0 14px 6px 0; padding: 5px 0; color: #99CCFF; text-decoration: underline; }
+.go a.src:hover { color: #FFFF66; }
+.page > p, .page > .feat, .page > .req { max-width: 782px; box-sizing: border-box; }
+.page > p { margin: 0 0 1.2em; }
+code { font: 0.9em Menlo, Monaco, monospace; color: #FFFF99; }
+/* lists: the stars of the back of the box, as on the CV */
+.feat { list-style: none; margin: 0 0 1.4em; padding: 0; }
+.feat li { position: relative; padding-left: 26px; margin: 0 0 10px; }
+.feat li::before { content: "\2605"; position: absolute; left: 0; top: 0; color: #FFCC00; }
+/* screenshots of the app, when there are some: phone screens in a row */
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 22px; margin: 8px 0 20px; }
+figure.shot { margin: 0 0 8px; color: #CCEEFF; font-size: 15px; line-height: 1.4; }
+figure.shot .meta { display: none; }
+figure.shot img { display: block; width: 100%; height: auto; border: 2px solid #6699CC; box-shadow: 6px 6px 0 #000; margin: 0 0 10px; box-sizing: border-box; }
+.status { margin: 44px 0 0; max-width: 782px; box-sizing: border-box; padding: 12px 16px; background: #000; border-left: 4px solid #FFCC00; color: #FFF; }
+/* section names: the yellow tag of the CV */
+h2 { display: inline-block; margin: 36px 0 16px; padding: 4px 12px 3px; background: #FFCC00; color: #000033; font: 17px/1.25 "Arial Black", "Arial Bold", Arial, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; box-shadow: 3px 3px 0 #000; }
+/* the facts: the white box of the CV */
+.req { margin: 8px 0 28px; background: #FFF; color: #000; padding: 14px 16px 12px; font-size: 15px; line-height: 1.35; box-shadow: 6px 6px 0 #000; max-width: 34em; }
+.req table { width: 100%; border-collapse: collapse; }
+.req th, .req td { padding: 6px 6px 6px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #CCC; }
+.req tbody th { font-weight: normal; }
+.req td { font-weight: bold; }
+
+@media (max-width: 860px) {
+  .head { grid-template-columns: minmax(0, 1fr); } .slab { margin: 0 auto; } h1 { font-size: 40px; }
+}
+@media (max-width: 600px) {
+  .page { padding: 18px 16px 40px; } .lead { font-size: 19px; } h1 { font-size: 34px; }
+  .req { padding: 12px 12px 10px; font-size: 14px; }
+}
+</style>
+</head>
+<body data-page="projects">
+<nav class="bar" aria-label="Disc">
+<a href="https://b0ris.net/list/" data-back><kbd>Esc</kbd> Projects</a>
+<span class="gap"></span>
+<a href="https://b0ris.net/cv/" data-nav="cv">CV</a>
+<a href="https://b0ris.net/projects/" data-nav="projects">Projects</a>
+<a href="https://b0ris.net/contacts/" data-nav="contacts">Contacts</a>
+<a href="../ru/snowl/" hreflang="ru" lang="ru">Русский</a>
+</nav>
+<main class="page">
+<div class="head">
+<span class="slab" role="img" aria-label="The Snowl icon, a snowy owl, on a card"></span>
+<div><h1>Snowl</h1><p class="lead">An SSH client for iPhone and iPad. One purchase, no subscription and no account.</p>
+<p class="go"><a class="src" href="terms/">Terms of Use</a><a class="src" href="privacy/">Privacy Policy</a></p></div>
+</div>
+
+<p>Snowl has a terminal with tabs and, above the keyboard, a row of the keys a phone keyboard lacks: Esc, Ctrl, Alt, Tab, the arrows, F1&ndash;F12. It keeps your keys and hosts and moves files over SFTP. Besides SSH there are Telnet, a serial console, VNC and RDP.</p>
+<p>You want your keys to stay with you, so the app has no account and we run no server for it. It connects from your device straight to the hosts you add. Sync is optional: the data is encrypted on the device and goes to your own iCloud, where we can&rsquo;t read it. There is no analytics and no advertising in the app.</p>
+<p>For the first 14 days everything works. After that, new connections need a one-time purchase; there is no subscription. Without it your saved hosts, keys and settings stay available to view and export.</p>
+<p>Snowl is in TestFlight now and not in the App Store yet. It is made by the two of us, Boris Timofeenko and Boris Kogos.</p>
+
+<!-- SCREENSHOTS GO HERE. There are none yet (29 November 2026): the card above carries the app icon instead.
+     Put the PNGs into material/shots/ as snowl-*.png and, in place of this comment, add <div class="shots"> with one
+     img token per picture inside, written as on the uvcdv-capture page: img:shots/snowl-terminal.png|caption|220
+     in double braces. Then put the best one on the card: SHOTS["snowl"] in tools/proto/cards3d.py, and run it with
+     the argument snowl. The same in ru/snowl/index.html. -->
+
+<h2>Terminal</h2>
+<ul class="feat">
+<li>Tabs, several windows on an iPad, and two sessions side by side in a split view.</li>
+<li>You choose the keys of the key bar and their order. A held arrow repeats, and a double tap on the terminal sends Tab for shell completion.</li>
+<li>A hardware keyboard gets the usual shortcuts: &#8984;T opens a tab, &#8984;W closes it, &#8984;F searches the scrollback.</li>
+<li>When a connection drops, the tab stays and offers to reconnect. When you come back to the app, each tab checks its connection and reconnects by itself.</li>
+<li>Sessions can stay open while the app is in the background. iOS allows that only to apps that use location, so this switch asks for location access; the location is not stored or sent anywhere.</li>
+<li>Snippets are saved commands, global or per host, with variables the app asks for before it sends them.</li>
+<li>Seven colour themes, import of <code>.itermcolors</code> files, and a theme per host.</li>
+</ul>
+
+<h2>Keys and hosts</h2>
+<ul class="feat">
+<li>Ed25519, ECDSA and RSA keys, made on the device or imported from OpenSSH, PEM and PuTTY <code>.ppk</code> files. OpenSSH certificates work too.</li>
+<li>A key can live in the Secure Enclave, where it can&rsquo;t be copied off the device.</li>
+<li>Passwords and private keys are stored in the iOS Keychain. The app can lock itself behind Face ID or the passcode.</li>
+<li>On the first connection Snowl shows the host key fingerprint. If the key has changed since, it stops before any password or key is sent and shows both fingerprints.</li>
+<li>Jump hosts up to three hops, local port forwarding, and agent forwarding that asks before the first signature of a session.</li>
+<li>It imports <code>~/.ssh/config</code>: the hosts, their keys matched by name, jump hosts and forwards, and it lists what it could not import.</li>
+<li>Groups, tags, favourites and search. A per-host switch allows the old algorithms that old equipment still needs.</li>
+</ul>
+
+<h2>Sync and backup</h2>
+<ul class="feat">
+<li>iCloud sync is end-to-end encrypted: every record is sealed with AES-256-GCM on the device. The key travels between your devices in the iCloud Keychain, and a Recovery Key of 24 words brings a new device in without it.</li>
+<li>A stricter mode syncs the hosts but keeps private keys and passwords on the device.</li>
+<li>A backup is one encrypted <code>.sshvault</code> file (Argon2id, XChaCha20-Poly1305) that you save anywhere the Files app reaches. You choose what goes in; keys and passwords are off until you tick them.</li>
+<li>Export works without the purchase too.</li>
+</ul>
+
+<h2>Besides the terminal</h2>
+<ul class="feat">
+<li>Files over SFTP in two panes: copy files and folders between a server and the device, upload, rename, delete, share.</li>
+<li>Server load: CPU, memory and disk of a connected Linux host as charts, and CPU and memory bars in the host list.</li>
+<li>Network tools: ping, a port scan of a host, a range or a subnet, a scan of the Wi-Fi network for live devices, DNS lookup.</li>
+<li>Telnet, for equipment that has nothing else.</li>
+<li>A serial console through a terminal server (RFC 2217 or raw TCP) or a Bluetooth LE UART adapter.</li>
+<li>VNC and RDP, with touch as the mouse and a keyboard with the special keys. RDP is built on FreeRDP.</li>
+</ul>
+
+<h2>What it can&rsquo;t do yet</h2>
+<ul class="feat">
+<li>It is a test build. VNC, RDP and the serial console are the newest parts and so far have been checked only against test servers, not against a real Windows machine or a real Bluetooth adapter.</li>
+<li>RDP has no sound and doesn&rsquo;t pass drives or printers through.</li>
+<li>VNC doesn&rsquo;t support a Mac&rsquo;s own account login. Set a VNC password in the Mac&rsquo;s Screen Sharing settings and it connects.</li>
+<li>No DSA keys and no PuTTY keys in the old version 1 format.</li>
+<li>Server load is read from <code>/proc</code>, so it works on Linux hosts only.</li>
+<li>There is no Mac version.</li>
+</ul>
+
+<div class="req">
+<table>
+<tbody>
+<tr><th scope="row">Runs on</th><td>iPhone and iPad, iOS 17 or later</td></tr>
+<tr><th scope="row">Status</th><td>TestFlight, version 1.0 (build 13), 28 November 2026</td></tr>
+<tr><th scope="row">Price</th><td>14-day trial, then a one-time purchase</td></tr>
+<tr><th scope="row">Languages</th><td>English, Russian, Simplified Chinese</td></tr>
+<tr><th scope="row">Inside</th><td>SwiftUI, libssh2, OpenSSL, SwiftTerm, FreeRDP</td></tr>
+<tr><th scope="row">Made by</th><td>Boris Timofeenko and Boris Kogos</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="status">Questions and bug reports: <a href="mailto:timofeenkoboris@gmail.com">timofeenkoboris@gmail.com</a>. See also the <a href="terms/">Terms of Use</a> and the <a href="privacy/">Privacy Policy</a>.</p>
+</main>
+<script src="../v/disc/disc.js?v=6a7d03bd"></script>
+</body>
+</html>

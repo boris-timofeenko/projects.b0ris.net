@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Snowl: b0ris.net</title>
+<meta name="description" content="Snowl — SSH-клиент для iPhone и iPad: терминал с вкладками, ключи и хосты, SFTP, VNC и RDP. Одна покупка, без подписки и без аккаунта.">
+<link rel="icon" href="../../favicon.svg?v=b2645dfd" type="image/svg+xml">
+<link rel="stylesheet" href="../../v/disc/disc.css?v=6da0a4ae">
+<style>
+/* A project opened from the menu, the way a game pauses: the room of the projects menu behind, dimmed; the project's 3D
+   card from the list of all projects turning slowly. The card carries the app icon until there are screenshots. */
+html { background: #000022; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; color: #CCEEFF; font: 17px/1.5 Arial, Helvetica, sans-serif;
+  background: linear-gradient(rgba(0,0,30,0.8), rgba(0,0,30,0.8)), #000022 url(../../v/proto/menu-room.jpg?v=ae94d8cd) center / cover fixed; }
+a { color: #99CCFF; } a:hover { color: #FFFF66; }
+.page { max-width: 1040px; margin: 0 auto; padding: 30px 20px 56px; }
+.head { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 10px 32px; align-items: center; margin: 0 0 26px; }
+.slab { display: block; width: 400px; max-width: 100%; aspect-ratio: 400 / 275; background: url(../../v/disc/card-snowl.webp?v=2be66acd) 0 0 / 800% 100% no-repeat; animation: turn 2.4s steps(8, jump-none) infinite alternate; }
+@keyframes turn { from { background-position-x: 0%; } to { background-position-x: 100%; } }
+h1 { margin: 0 0 8px; font: 52px/1 "Arial Black", "Arial Bold", Arial, sans-serif; color: #FFF; text-shadow: 3px 3px 0 #000; overflow-wrap: anywhere; }
+.lead { margin: 0; font-size: 21px; line-height: 1.4; color: #FFFF66; font-weight: bold; }
+.go { margin: 16px 0 0; }
+.go a.src { display: inline-block; margin: 0 14px 6px 0; padding: 5px 0; color: #99CCFF; text-decoration: underline; }
+.go a.src:hover { color: #FFFF66; }
+.page > p, .page > .feat, .page > .req { max-width: 782px; box-sizing: border-box; }
+.page > p { margin: 0 0 1.2em; }
+code { font: 0.9em Menlo, Monaco, monospace; color: #FFFF99; }
+/* lists: the stars of the back of the box, as on the CV */
+.feat { list-style: none; margin: 0 0 1.4em; padding: 0; }
+.feat li { position: relative; padding-left: 26px; margin: 0 0 10px; }
+.feat li::before { content: "\2605"; position: absolute; left: 0; top: 0; color: #FFCC00; }
+/* screenshots of the app, when there are some: phone screens in a row */
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 22px; margin: 8px 0 20px; }
+figure.shot { margin: 0 0 8px; color: #CCEEFF; font-size: 15px; line-height: 1.4; }
+figure.shot .meta { display: none; }
+figure.shot img { display: block; width: 100%; height: auto; border: 2px solid #6699CC; box-shadow: 6px 6px 0 #000; margin: 0 0 10px; box-sizing: border-box; }
+.status { margin: 44px 0 0; max-width: 782px; box-sizing: border-box; padding: 12px 16px; background: #000; border-left: 4px solid #FFCC00; color: #FFF; }
+/* section names: the yellow tag of the CV */
+h2 { display: inline-block; margin: 36px 0 16px; padding: 4px 12px 3px; background: #FFCC00; color: #000033; font: 17px/1.25 "Arial Black", "Arial Bold", Arial, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; box-shadow: 3px 3px 0 #000; }
+/* the facts: the white box of the CV */
+.req { margin: 8px 0 28px; background: #FFF; color: #000; padding: 14px 16px 12px; font-size: 15px; line-height: 1.35; box-shadow: 6px 6px 0 #000; max-width: 34em; }
+.req table { width: 100%; border-collapse: collapse; }
+.req th, .req td { padding: 6px 6px 6px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #CCC; }
+.req tbody th { font-weight: normal; }
+.req td { font-weight: bold; }
+
+@media (max-width: 860px) {
+  .head { grid-template-columns: minmax(0, 1fr); } .slab { margin: 0 auto; } h1 { font-size: 40px; }
+}
+@media (max-width: 600px) {
+  .page { padding: 18px 16px 40px; } .lead { font-size: 19px; } h1 { font-size: 34px; }
+  .req { padding: 12px 12px 10px; font-size: 14px; }
+}
+</style>
+</head>
+<body data-page="projects">
+<nav class="bar" aria-label="Диск">
+<a href="https://b0ris.net/ru/list/" data-back><kbd>Esc</kbd> Проекты</a>
+<span class="gap"></span>
+<a href="https://b0ris.net/ru/cv/" data-nav="cv">Резюме</a>
+<a href="https://b0ris.net/ru/projects/" data-nav="projects">Проекты</a>
+<a href="https://b0ris.net/ru/contacts/" data-nav="contacts">Контакты</a>
+<a href="../../snowl/" hreflang="en" lang="en">English</a>
+</nav>
+<main class="page">
+<div class="head">
+<span class="slab" role="img" aria-label="Иконка Snowl, полярная сова, на карточке"></span>
+<div><h1>Snowl</h1><p class="lead">SSH-клиент для iPhone и iPad. Одна покупка, без подписки и без аккаунта.</p>
+<p class="go"><a class="src" href="terms/">Условия использования</a><a class="src" href="privacy/">Политика конфиденциальности</a></p></div>
+</div>
+
+<p>В Snowl терминал с вкладками, а над клавиатурой ряд клавиш, которых на телефонной нет: Esc, Ctrl, Alt, Tab, стрелки, F1&ndash;F12. Ключи и хосты хранятся в приложении, файлы ходят по SFTP. Кроме SSH есть Telnet, последовательная консоль, VNC и RDP.</p>
+<p>Ключи хочется держать при себе, поэтому аккаунта в приложении нет, и своего сервера у нас тоже нет. Оно подключается с вашего устройства прямо к хостам, которые вы добавили. Синхронизация по желанию: данные шифруются на устройстве и уходят в ваш собственный iCloud, прочитать их мы не можем. Аналитики и рекламы в приложении нет.</p>
+<p>Первые 14 дней всё работает полностью. Дальше новые подключения открывает разовая покупка, подписки нет. Без неё сохранённые хосты, ключи и настройки остаются доступны для просмотра и экспорта.</p>
+<p>Сейчас Snowl в TestFlight, в App Store его ещё нет. Делаем его мы, Борис Тимофеенко и Борис Когос.</p>
+
+<!-- SCREENSHOTS GO HERE. There are none yet (29 November 2026): the card above carries the app icon instead.
+     Put the PNGs into material/shots/ as snowl-*.png and, in place of this comment, add <div class="shots"> with one
+     img token per picture inside, written as on the uvcdv-capture page: img:shots/snowl-terminal.png|caption|220
+     in double braces. Then put the best one on the card: SHOTS["snowl"] in tools/proto/cards3d.py, and run it with
+     the argument snowl. The same in ru/snowl/index.html. -->
+
+<h2>Терминал</h2>
+<ul class="feat">
+<li>Вкладки, несколько окон на iPad и две сессии рядом в разделённом экране.</li>
+<li>Клавиши в ряду над клавиатурой и их порядок вы выбираете сами. Зажатая стрелка повторяется, а двойное касание терминала отправляет Tab, чтобы оболочка дополнила команду.</li>
+<li>На внешней клавиатуре работают привычные сочетания: &#8984;T открывает вкладку, &#8984;W закрывает её, &#8984;F ищет по истории вывода.</li>
+<li>Если соединение оборвалось, вкладка остаётся и предлагает переподключиться. Когда вы возвращаетесь в приложение, каждая вкладка проверяет соединение и переподключается сама.</li>
+<li>Сессии могут оставаться открытыми, пока приложение в фоне. iOS разрешает это только приложениям, которые используют геопозицию, поэтому этот переключатель просит к ней доступ; геопозиция нигде не сохраняется и никуда не отправляется.</li>
+<li>Сниппеты — сохранённые команды, общие или для одного хоста, с переменными, которые приложение спрашивает перед отправкой.</li>
+<li>Семь цветовых тем, импорт файлов <code>.itermcolors</code> и своя тема для каждого хоста.</li>
+</ul>
+
+<h2>Ключи и хосты</h2>
+<ul class="feat">
+<li>Ключи Ed25519, ECDSA и RSA: созданные на устройстве или импортированные из файлов OpenSSH, PEM и PuTTY <code>.ppk</code>. Сертификаты OpenSSH тоже работают.</li>
+<li>Ключ может жить в Secure Enclave, откуда его нельзя скопировать с устройства.</li>
+<li>Пароли и закрытые ключи хранятся в Связке ключей iOS. Приложение можно закрыть на Face ID или код-пароль.</li>
+<li>При первом подключении Snowl показывает отпечаток ключа хоста. Если ключ с тех пор изменился, приложение останавливается до того, как отправит пароль или ключ, и показывает оба отпечатка.</li>
+<li>Промежуточные хосты (jump hosts) до трёх прыжков, локальный проброс портов и проброс агента, который спрашивает разрешение перед первой подписью в сессии.</li>
+<li>Импорт <code>~/.ssh/config</code>: хосты, их ключи по имени, промежуточные хосты и пробросы; то, что импортировать не удалось, приложение перечисляет.</li>
+<li>Группы, теги, избранное и поиск. Переключатель в настройках хоста разрешает старые алгоритмы, которые ещё нужны старому оборудованию.</li>
+</ul>
+
+<h2>Синхронизация и резервная копия</h2>
+<ul class="feat">
+<li>Синхронизация iCloud со сквозным шифрованием: каждая запись шифруется AES-256-GCM на устройстве. Ключ переходит между вашими устройствами через Связку ключей iCloud, а ключ восстановления из 24 слов подключает новое устройство и без неё.</li>
+<li>Строгий режим синхронизирует хосты, но оставляет закрытые ключи и пароли на устройстве.</li>
+<li>Резервная копия — один зашифрованный файл <code>.sshvault</code> (Argon2id, XChaCha20-Poly1305), который сохраняется в любое место, доступное приложению «Файлы». Что в него попадёт, выбираете вы; ключи и пароли выключены, пока вы их не отметите.</li>
+<li>Экспорт работает и без покупки.</li>
+</ul>
+
+<h2>Кроме терминала</h2>
+<ul class="feat">
+<li>Файлы по SFTP в двух панелях: копирование файлов и папок между сервером и устройством, загрузка, переименование, удаление, «Поделиться».</li>
+<li>Нагрузка сервера: процессор, память и диск подключённого Linux-хоста на графиках, а в списке хостов полоски процессора и памяти.</li>
+<li>Сетевые инструменты: ping, сканирование портов хоста, диапазона или подсети, поиск живых устройств в сети Wi-Fi, DNS-запросы.</li>
+<li>Telnet, для оборудования, у которого больше ничего нет.</li>
+<li>Последовательная консоль через терминальный сервер (RFC 2217 или сырой TCP) или адаптер Bluetooth LE UART.</li>
+<li>VNC и RDP: касания вместо мыши и клавиатура со специальными клавишами. RDP собран на FreeRDP.</li>
+</ul>
+
+<h2>Чего пока не умеет</h2>
+<ul class="feat">
+<li>Это тестовая сборка. VNC, RDP и последовательная консоль появились последними и пока проверены только на тестовых серверах, а не на настоящей машине с Windows и не на настоящем Bluetooth-адаптере.</li>
+<li>В RDP нет звука, диски и принтеры не пробрасываются.</li>
+<li>VNC не поддерживает вход под учётной записью Mac. Задайте пароль VNC в настройках «Общего экрана» на Mac, и подключение пройдёт.</li>
+<li>Нет ключей DSA и ключей PuTTY в старом формате версии 1.</li>
+<li>Нагрузка сервера читается из <code>/proc</code>, поэтому работает только на Linux-хостах.</li>
+<li>Версии для Mac нет.</li>
+</ul>
+
+<div class="req">
+<table>
+<tbody>
+<tr><th scope="row">Работает на</th><td>iPhone и iPad, iOS 17 и новее</td></tr>
+<tr><th scope="row">Состояние</th><td>TestFlight, версия 1.0 (сборка 13), 28 ноября 2026</td></tr>
+<tr><th scope="row">Цена</th><td>пробный период 14 дней, потом разовая покупка</td></tr>
+<tr><th scope="row">Языки</th><td>английский, русский, упрощённый китайский</td></tr>
+<tr><th scope="row">Внутри</th><td>SwiftUI, libssh2, OpenSSL, SwiftTerm, FreeRDP</td></tr>
+<tr><th scope="row">Авторы</th><td>Борис Тимофеенко и Борис Когос</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="status">Вопросы и сообщения об ошибках: <a href="mailto:timofeenkoboris@gmail.com">timofeenkoboris@gmail.com</a>. Ещё есть <a href="terms/">Условия использования</a> и <a href="privacy/">Политика конфиденциальности</a>.</p>
+</main>
+<script src="../../v/disc/disc.js?v=6a7d03bd"></script>
+</body>
+</html>
