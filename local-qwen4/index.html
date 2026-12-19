@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Qwen4-35B-A3B on a 16 GB Mac: b0ris.net</title>
+<meta name="description" content="A local coding agent on a base MacBook Air M5 with 16 GB: Qwen4-35B-A3B streamed from the SSD by MoEShift at about 20 tokens a second, measurements, the context ceiling and a fork that installs it from Homebrew.">
+<link rel="icon" href="../favicon.svg?v=b2645dfd" type="image/svg+xml">
+<link rel="stylesheet" href="../v/disc/disc.css?v=6da0a4ae">
+<style>
+/* A project opened from the menu, the way a game pauses: the room of the projects menu behind, dimmed; the project's 3D
+   card from the list of all projects turning slowly. The card carries the Arena frame of the reel. The text is the
+   article from Habr; its tables sit in the white box of the CV. */
+html { background: #000022; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; color: #CCEEFF; font: 17px/1.5 Arial, Helvetica, sans-serif;
+  background: linear-gradient(rgba(0,0,30,0.8), rgba(0,0,30,0.8)), #000022 url(../v/proto/menu-room.jpg?v=ae94d8cd) center / cover fixed; }
+a { color: #99CCFF; } a:hover { color: #FFFF66; }
+.page { max-width: 1040px; margin: 0 auto; padding: 30px 20px 56px; }
+.head { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 10px 32px; align-items: center; margin: 0 0 26px; }
+.slab { display: block; width: 400px; max-width: 100%; aspect-ratio: 400 / 275; background: url(../v/disc/card-qwen4.webp?v=e53ad16a) 0 0 / 800% 100% no-repeat; animation: turn 2.4s steps(8, jump-none) infinite alternate; }
+@keyframes turn { from { background-position-x: 0%; } to { background-position-x: 100%; } }
+h1 { margin: 0 0 8px; font: 52px/1 "Arial Black", "Arial Bold", Arial, sans-serif; color: #FFF; text-shadow: 3px 3px 0 #000; overflow-wrap: anywhere; }
+.lead { margin: 0; font-size: 21px; line-height: 1.4; color: #FFFF66; font-weight: bold; }
+.go { margin: 16px 0 0; }
+.go a.src { display: inline-block; margin: 0 14px 6px 0; padding: 5px 0; color: #99CCFF; text-decoration: underline; }
+.go a.src:hover { color: #FFFF66; }
+.page > p, .page > .req, .page > pre, .page > .reel { max-width: 782px; box-sizing: border-box; }
+.page > p { margin: 0 0 1.2em; }
+code { font: 0.9em Menlo, Monaco, monospace; color: #FFFF99; }
+pre { margin: 0 0 1.4em; padding: 12px 14px; background: #000; border-left: 4px solid #6699CC; color: #CCEEFF; font: 14px/1.45 Menlo, Monaco, monospace; overflow-x: auto; }
+pre code { font: inherit; color: inherit; }
+.status { margin: 44px 0 0; max-width: 782px; box-sizing: border-box; padding: 12px 16px; background: #000; border-left: 4px solid #FFCC00; color: #FFF; }
+/* section names: the yellow tag of the CV */
+h2 { display: inline-block; margin: 36px 0 16px; padding: 4px 12px 3px; background: #FFCC00; color: #000033; font: 17px/1.25 "Arial Black", "Arial Bold", Arial, sans-serif; letter-spacing: 0.04em; text-transform: uppercase; box-shadow: 3px 3px 0 #000; }
+/* tables: the white box of the CV */
+.req { margin: 8px 0 28px; background: #FFF; color: #000; padding: 14px 16px 12px; font-size: 15px; line-height: 1.35; box-shadow: 6px 6px 0 #000; }
+.req table { width: 100%; border-collapse: collapse; }
+.req th, .req td { padding: 6px 6px 6px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #CCC; }
+.req tbody th { font-weight: normal; }
+.req td { font-weight: bold; }
+.req p { margin: 10px 0 0; font-size: 13px; color: #333; }
+/* the reel: a phone screen with its sound, started by the reader */
+.reel { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 10px 24px; align-items: start; margin: 8px 0 28px; }
+.reel video { display: block; width: 270px; aspect-ratio: 9 / 16; background: #000; border: 2px solid #6699CC; box-shadow: 6px 6px 0 #000; box-sizing: border-box; }
+.reel p { margin: 0; font-size: 15px; line-height: 1.4; }
+
+@media (max-width: 860px) {
+  .head { grid-template-columns: minmax(0, 1fr); } .slab { margin: 0 auto; } h1 { font-size: 40px; }
+}
+@media (max-width: 600px) {
+  .page { padding: 18px 16px 40px; } .lead { font-size: 19px; } h1 { font-size: 34px; }
+  .req { padding: 12px 12px 10px; font-size: 14px; }
+  .reel { grid-template-columns: minmax(0, 1fr); } .reel video { margin: 0 auto; }
+  pre { font-size: 12px; }
+}
+</style>
+</head>
+<body data-page="projects">
+<nav class="bar" aria-label="Disc">
+<a href="https://b0ris.net/list/" data-back><kbd>Esc</kbd> Projects</a>
+<span class="gap"></span>
+<a href="https://b0ris.net/cv/" data-nav="cv">CV</a>
+<a href="https://b0ris.net/projects/" data-nav="projects">Projects</a>
+<a href="https://b0ris.net/contacts/" data-nav="contacts">Contacts</a>
+<a href="../ru/local-qwen4/" hreflang="ru" lang="ru">Русский</a>
+</nav>
+<main class="page">
+<div class="head">
+<span class="slab" role="img" aria-label="Claude Sonnet 5 and Qwen4-35B-A3B on the Arena coding leaderboard, on a card"></span>
+<div><h1>Qwen4-35B-A3B on a 16&nbsp;GB Mac</h1><p class="lead">A local coding agent on a base MacBook Air M5: about 20 tokens a second, with most of the model read from the SSD.</p>
+<p class="go"><a class="src" href="https://habr.com/ru/articles/1122020/" hreflang="ru">The article on Habr (Russian)</a><a class="src" href="https://github.com/boris-timofeenko/moeshift">The fork on GitHub</a><a class="src" href="https://github.com/davide-troiani/moeshift/pull/29">Pull request upstream</a></p></div>
+</div>
+
+<p>I have an ordinary MacBook Air with an M5 and 16&nbsp;GB of memory, no fan, and I wanted a coding agent that runs entirely on it: reads files, edits them, runs the tests. A model with 35 billion parameters doesn&rsquo;t seem to fit into 16&nbsp;GB even at 3 bits. But I wanted it anyway.</p>
+<p>It fits if most of it stays on the SSD. Qwen4-35B-A3B in MoEShift gives me about 20 tokens a second, the process takes about 4&nbsp;GB, and in OpenCode the model fixed a test project by itself in two minutes. On the coding leaderboards it is breathing down Sonnet&nbsp;5&rsquo;s neck. On the way I twice ran into things the documentation doesn&rsquo;t mention: a 41&nbsp;GB table and a ceiling on the context. Below are the measurements and a fork that sets it all up in one go.</p>
+
+<div class="reel">
+<video controls playsinline preload="none" poster="../media/qwen4-reel-poster.jpg" src="../media/qwen4-reel.mp4?v=643a451d" aria-label="A 55-second reel about the setup, in Russian, styled as a 1990s TV shopping tape"></video>
+<p>The same story in 55 seconds, as a 1990s TV shop recorded off the air onto a VHS tape. In Russian. The voice is the stock macOS one, the music was written in code, and every number on screen comes from the measurements below.</p>
+</div>
+
+<h2>How it works</h2>
+<p>Why does it work at all? Qwen4-35B-A3B is a mixture of experts. Each of its 40 layers has 256 experts, and eight of them work on any given token. MoEShift, a fork of llama.cpp for Apple Silicon, keeps only the shared weights and a cache of hot experts in memory and reads the rest from the disk as needed. The Air&rsquo;s built-in SSD reads 5.4&nbsp;GB/s in large blocks, and that is enough. The author of MoEShift shows 3.41&nbsp;GB of peak memory on an M5 Pro in the README; I got 3.7&ndash;4.1&nbsp;GB.</p>
+<p>The first surprise was the size. Besides the experts, Qwen4 has an n-gram table of 128 by 160 million, which is 20.5 billion numbers. It is also read from the SSD row by row, but it has to sit on the disk whole, and the stock MoEShift installer downloads it in BF16, where it takes 41&nbsp;GB. Together with the model and the extracted experts that is 70&nbsp;GB on disk. Unsloth&rsquo;s Qwen4-35B-A3B-GGUF repository keeps the same table as separate files at different precisions, and all of their quants from 1 to 4 bits use the same one: IQ4_NL, 11.5&nbsp;GB. I took the first file of the quantized model from ISTA-DASLab (GSQ-RCO IQ3_XXS, the one MoEShift offers) and the second from Unsloth, checked the headers (the same number of tensors in the set, the same shape of the table) and put it in under the expected name.</p>
+<p>What I don&rsquo;t know about this swap is how much it hurts the answers. Unsloth give their own figure: the relative root-mean-square error of an IQ4_NL row against BF16 is 0.076, and Q8_0 at 21.8&nbsp;GB is already at 0.005. I didn&rsquo;t compare the quality myself; for that I would have had to download the same 41&nbsp;GB. The second thing I found in the code: MoEShift turns on its row cache for the table only for BF16, so a quantized table is read in 16&nbsp;KB pages, though a row of it weighs 72 bytes. The speed didn&rsquo;t fall apart because of it, but there is room for an optimization.</p>
+
+<h2>Speed</h2>
+<p>All at 64K of context, on the charger, with a browser open:</p>
+<div class="req">
+<table>
+<tbody>
+<tr><th scope="row">A short answer</th><td>20.4 tok/s</td></tr>
+<tr><th scope="row">Code, 1,000 tokens</th><td>23.2 tok/s</td></tr>
+<tr><th scope="row">A long answer, 5,000 tokens</th><td>from 23.5 down to 18.7 tok/s by the end</td></tr>
+<tr><th scope="row">Reading a 6,000-token prompt</th><td>507&ndash;534 tok/s</td></tr>
+<tr><th scope="row">Process memory</th><td>3.7&ndash;4.1 GB, swap didn&rsquo;t grow</td></tr>
+<tr><th scope="row">A profile with a larger expert cache</th><td>22.5 tok/s, within the noise</td></tr>
+<tr><th scope="row">MTP (predicting tokens ahead)</th><td>20.7 tok/s, slower than the base</td></tr>
+</tbody>
+</table>
+</div>
+<p>The drop towards the end of a long answer is heat: the fanless Air lowers its clocks, and a second run of the same test right after the first gave 10&ndash;15% less. I couldn&rsquo;t make it faster. The author&rsquo;s profile with 36 protected slots instead of 6 takes another 0.7&nbsp;GB and gains within the noise. With MTP the speed went down. It looks like on a base M5 everything rests on the GPU itself, and the SSD has nothing to do with it.</p>
+
+<h2>Is it any good</h2>
+<p>Twenty tokens a second says little by itself; what matters is whether the model can do an agent&rsquo;s work. I connected it to OpenCode and gave it a small Node project with three planted bugs: a loop started at one, a discount was counted as a fraction, and a price was printed without two decimal places. The model found the files, read them, made three edits, ran the tests and reported. It took 115 seconds and eight tool calls, with no failures, and it didn&rsquo;t touch the tests. In the provider settings I set presence_penalty to 1.5 right away and capped the reasoning at 4,096 tokens, and over all the runs the model never went into a loop.</p>
+<p>But what matters most is real work. I asked the model to test a Jira ticket overnight with my Claude skill for testing tasks (the skill is specific to the company and gives instructions and integrations for its internal resources). 135 minutes at 19 tok/s, and the ticket was in TEST PASSED. Nice!</p>
+<p>On the <a href="https://arena.ai/leaderboard/agent/code">Arena Coding Index</a> of 17 December 2026 Qwen4-35B-A3B has 1,101&nbsp;&plusmn;&nbsp;28 and Claude Sonnet&nbsp;5 (High) has 1,107&nbsp;&plusmn;&nbsp;30: the difference is smaller than the error. That is the full model; mine is 3-bit, so a little weaker. On general indices Qwen is well behind.</p>
+
+<h2>Context</h2>
+<p>An agent with a browser and an emulator needs context, and here came the second surprise. I estimated that Qwen4&rsquo;s context cache is small: full attention is only in some of the layers, the keys are 8-bit, so 128K should need only 1.3&nbsp;GB more. The estimate was wrong. At 192K the machine went 5.5&nbsp;GB into swap by 126 thousand tokens, and I stopped the test. With context it is not so much the cache that grows as the working buffers: moving the cache to 4 bits saved almost nothing, and 128K didn&rsquo;t fit either, since at 104 thousand tokens 11% of the memory was left free. But 96K works if you turn off the prompt cache. That is a store of old prompts in RAM, up to 8&nbsp;GB by default, and an agent with one slot hardly needs it: it reuses its own prefix without it. At 90 thousand tokens the process held 12.6&nbsp;GB, 42&ndash;46% stayed free, and the model found both facts hidden in the code. You pay in time. The first read of 90K took 11 minutes, and generation on a full context drops to 10&ndash;11 tok/s. I have no clean comparison for &ldquo;96K with the prompt cache&rdquo;: that run stopped at 45K with swap up by 2.6&nbsp;GB, but Android Studio and an emulator were running alongside.</p>
+<p>The cache can&rsquo;t be turned off the normal way. The MoEShift config accepts a fixed list of keys, <code>cache-ram</code> isn&rsquo;t on it, and LLAMA_* variables from the environment don&rsquo;t reach the process either.</p>
+
+<h2>Installing</h2>
+<p>So I made a <a href="https://github.com/boris-timofeenko/moeshift">fork</a>. In it the <code>cache-ram</code> key is allowed in the config, and the installer has two new options: the Unsloth table with 64K of context, and the same with 96K and no prompt cache. Both use one model folder, so you can switch without a new download. It installs through Homebrew. If you already have the official formula, remove it first (<code>brew uninstall davide-troiani/moeshift/moeshift</code>); your models and config stay. Recent Homebrew installs formulae from third-party taps only after <code>brew trust</code>:</p>
+<pre><code>brew tap boris-timofeenko/moeshift
+brew trust boris-timofeenko/moeshift
+brew install boris-timofeenko/moeshift/moeshift
+moeshift</code></pre>
+<p>The changes went to the original repository too (<a href="https://github.com/davide-troiani/moeshift/pull/29">davide-troiani/moeshift#29</a>); if they are accepted, the stock formula will be enough after the release.</p>
+
+<h2>In the end</h2>
+<p>If you have a 16&nbsp;GB Mac and want to see whether it can carry an agent, start with the 64K option. It is faster, and OpenCode compacts its history by itself. Take 96K for long tasks and close the browser and Android Studio for that time. And if you compare the IQ4_NL table with BF16 on your own tasks, write to me: it is the one number I was missing.</p>
+<p>Long live local AI!</p>
+
+<div class="req">
+<table>
+<tbody>
+<tr><th scope="row">Runs on</th><td>MacBook Air M5, 16 GB, macOS</td></tr>
+<tr><th scope="row">Model</th><td>Qwen4-35B-A3B: ISTA-DASLab GSQ-RCO IQ3_XXS with Unsloth&rsquo;s IQ4_NL n-gram table, 40 GB on disk</td></tr>
+<tr><th scope="row">Engine</th><td>MoEShift 0.1.0-alpha.11, my fork <code>v0.1.0-alpha.11-unsloth.1</code></td></tr>
+<tr><th scope="row">Agent</th><td>OpenCode 2.2.5</td></tr>
+<tr><th scope="row">Published</th><td>Habr, 18 December 2026</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="status">Questions and results of your own runs: <a href="mailto:timofeenkoboris@gmail.com">timofeenkoboris@gmail.com</a>, or the issues of the <a href="https://github.com/boris-timofeenko/moeshift">fork</a>.</p>
+</main>
+<script src="../v/disc/disc.js?v=6a7d03bd"></script>
+</body>
+</html>
